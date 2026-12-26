@@ -1,0 +1,3 @@
+include/math/*.hpp linguist-vendored=false
+include/math/*.hpp linguist-generated=false
+include/math/*.hpp linguist-detectable=true
