@@ -4,9 +4,9 @@
 
 namespace nbody {
 
-  struct body {
-    math::vec2d pos, vel, acc;
-    double mass{1.0};
-  };
+struct body {
+  math::vec2d pos, vel, acc;
+  double mass{1.0};
+};
 
-} // namespace body
+}  // namespace nbody

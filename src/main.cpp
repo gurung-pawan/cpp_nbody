@@ -3,6 +3,7 @@
 #include <vector>
 
 #include "body.hpp"
+#include "physics.hpp"
 
 // temporary
 void create_bodies(std::vector<nbody::body>& bodies) {
@@ -15,6 +16,8 @@ void print_bodies(std::vector<nbody::body>& bodies) {
     const auto& body = bodies[i];
     std::println("Body {}: ", i);
     std::println("\tPosition: <{}, {}>", body.pos.x(), body.pos.y());
+    std::println("\tVelocity: <{}, {}>", body.vel.x(), body.vel.y());
+    std::println("\tAcceleration: <{}, {}>", body.acc.x(), body.acc.y());
     std::println("\tMass: {}\n", body.mass);
   }
 }
@@ -22,6 +25,10 @@ void print_bodies(std::vector<nbody::body>& bodies) {
 int main() {
   std::vector<nbody::body> bodies;
   create_bodies(bodies);
+
+  print_bodies(bodies);
+
+  nbody::compute_acceleration(bodies, 1.0, 0.0);
 
   print_bodies(bodies);
 
