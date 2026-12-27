@@ -22,14 +22,26 @@ void print_bodies(std::vector<nbody::body>& bodies) {
   }
 }
 
+std::size_t steps = 12566;
+double dt = 0.001, G = 1.0, eps = 0.0;
+
 int main() {
   std::vector<nbody::body> bodies;
   create_bodies(bodies);
-
   print_bodies(bodies);
 
-  nbody::compute_acceleration(bodies, 1.0, 0.0);
+  nbody::compute_accelerations(bodies, G, eps);
 
+  for (std::size_t i = 0; i < steps; ++i) {
+    if (i % 1000 == 0) {
+      std::println("Step: {}", i);
+      print_bodies(bodies);
+    }
+
+    nbody::step_verlet(bodies, dt, G, eps);
+  }
+
+  std::println("Step: {}", steps);
   print_bodies(bodies);
 
   return 0;

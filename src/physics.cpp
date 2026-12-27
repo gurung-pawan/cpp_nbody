@@ -4,9 +4,9 @@
 #include <vector>
 
 namespace nbody {
-void compute_acceleration(std::vector<body>& bodies, const double G,
-                          const double eps) {
 
+void compute_accelerations(std::vector<body>& bodies, const double G,
+                          const double eps) {
   for (std::size_t i = 0; i < bodies.size(); ++i) {
     auto& bi = bodies[i];
     bi.acc.to_zeros();
@@ -20,4 +20,16 @@ void compute_acceleration(std::vector<body>& bodies, const double G,
     }
   }
 }
+
+void step_verlet(std::vector<body>& bodies, const double dt, const double G, const double eps) {
+  for (auto& body : bodies) {
+    body.vel += 0.5 * dt * body.acc;
+    body.pos += body.vel * dt;
+  }
+
+  compute_accelerations(bodies, G, eps);
+
+  for (auto& body : bodies) body.vel += 0.5 * dt * body.acc;
+}
+
 }  // namespace nbody
