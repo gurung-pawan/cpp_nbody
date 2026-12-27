@@ -14,7 +14,7 @@ constexpr double min_pos = -5.0, max_pos = 5.0;
 constexpr double min_vel = -0.2, max_vel = 0.2;
 constexpr unsigned int seed = 4;
 
-std::filesystem::path pos_file_path = "position.csv",
+std::filesystem::path pos_file_path = "positions.csv",
                       energy_file_path = "energy.csv";
 
 // --- helpers
