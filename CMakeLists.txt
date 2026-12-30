@@ -12,6 +12,7 @@ add_executable(
   ${PROJECT_NAME}
   src/main.cpp
   src/physics.cpp
+  src/config.cpp
 )
 
 target_include_directories(

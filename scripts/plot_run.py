@@ -74,7 +74,7 @@ def main():
     trails = load_positions("positions.csv")
     steps, energies = load_energy("energy.csv")
 
-    plot_trails(trails, out_dir / "trails.png", highlight_id=49)
+    plot_trails(trails, out_dir / "trails.png", highlight_id=0)
     plot_energy(steps, energies, out_dir / "energy.png")
     print(f"Saved {out_dir / 'trails.png'} and {out_dir / 'energy.png'}")
 
