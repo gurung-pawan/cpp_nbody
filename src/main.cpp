@@ -1,7 +1,9 @@
+#include <chrono>
 #include <cstddef>
 #include <fstream>
 #include <iomanip>
 #include <print>
+#include <ratio>
 
 #include "body.hpp"
 #include "config.hpp"
@@ -93,5 +95,19 @@ int main(int argc, char** argv) {
 
   Bodies bodies;
   create_bodies(bodies, conf);
+
+  const auto t0 = std::chrono::steady_clock::now();
   controller(bodies, conf);
+  const auto t1 = std::chrono::steady_clock::now();
+
+  const double total_ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
+  const double ms_per_step = total_ms / static_cast<double>(conf.steps);
+  const double final_energy = nbody::compute_total_energy(bodies, conf.G, conf.eps);
+
+  if (conf.timed) {
+    std::println(
+      "n={},steps={},total_ms={:.4f},ms_per_step={:.6f},final_energy={:.12f}",
+      conf.N, conf.steps, total_ms, ms_per_step, final_energy
+    );
+  }
 }

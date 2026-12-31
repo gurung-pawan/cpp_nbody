@@ -45,6 +45,8 @@ std::optional<config> args_to_config(int argc, char** argv) {
       }
     } else if (arg == "--no-csv") {
       conf.write_to_file = false;
+    } else if (arg == "--timed") {
+      conf.timed = true;
     } else {
       std::println(stderr, "nbody: {}: unrecognized argument", arg);
       return std::nullopt;
