@@ -34,7 +34,7 @@ void step_verlet(std::vector<body>& bodies, const double dt, const double G,
   for (auto& body : bodies) body.vel += 0.5 * dt * body.acc;
 }
 
-double compute_kinetic_energy(std::vector<body>& bodies) {
+double compute_kinetic_energy(const std::vector<body>& bodies) {
   double ke = 0.0;
   for (const auto& body : bodies) {
     ke += body.mass * body.vel.norm_sq();
@@ -43,7 +43,7 @@ double compute_kinetic_energy(std::vector<body>& bodies) {
   return ke;
 }
 
-double compute_potential_energy(std::vector<body>& bodies, const double G,
+double compute_potential_energy(const std::vector<body>& bodies, const double G,
                                 const double eps) {
   double pe = 0.0;
 
@@ -59,7 +59,7 @@ double compute_potential_energy(std::vector<body>& bodies, const double G,
   return -pe;
 }
 
-double compute_total_energy(std::vector<body>& bodies, const double G,
+double compute_total_energy(const std::vector<body>& bodies, const double G,
                             const double eps) {
   const auto ke = compute_kinetic_energy(bodies);
   const auto pe = compute_potential_energy(bodies, G, eps);

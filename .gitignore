@@ -4,3 +4,5 @@ build/
 *.csv
 __pycache__
 *.pyc
+temp/
+*.data

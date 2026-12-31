@@ -11,10 +11,10 @@ void compute_accelerations(std::vector<body>& bodies, const double G,
 void step_verlet(std::vector<body>& bodies, const double dt, const double G,
                  const double eps);
 
-double compute_kinetic_energy(std::vector<body>& bodies);
-double compute_potential_energy(std::vector<body>& bodies, const double G,
+double compute_kinetic_energy(const std::vector<body>& bodies);
+double compute_potential_energy(const std::vector<body>& bodies, const double G,
                                 const double eps);
 
-double compute_total_energy(std::vector<body>& bodies, const double G,
+double compute_total_energy(const std::vector<body>& bodies, const double G,
                             const double eps);
 }  // namespace nbody

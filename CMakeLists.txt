@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.21)
 
 project(nbody LANGUAGES CXX)
 
@@ -23,5 +23,10 @@ target_include_directories(
 if(MSVC)
   target_compile_options(${PROJECT_NAME} PRIVATE /W4)
 else()
-  target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra -Wpedantic)
+  target_compile_options(
+    ${PROJECT_NAME} PRIVATE
+    -Wall -Wextra -Wpedantic
+    # Profile build: same -O level as Release, with usable perf stacks
+    "$<$<CONFIG:RelWithDebInfo>:-O3;-fno-omit-frame-pointer>"
+  )
 endif()
