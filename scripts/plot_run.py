@@ -71,8 +71,8 @@ def main():
     out_dir = Path("plots")
     out_dir.mkdir(exist_ok=True)
 
-    trails = load_positions("positions.csv")
-    steps, energies = load_energy("energy.csv")
+    trails = load_positions("data/positions.csv")
+    steps, energies = load_energy("data/energy.csv")
 
     plot_trails(trails, out_dir / "trails.png", highlight_id=0)
     plot_energy(steps, energies, out_dir / "energy.png")
