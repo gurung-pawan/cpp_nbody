@@ -19,7 +19,7 @@ struct config {
   double min_vel = -0.2, max_vel = 0.2;
 
   sfp pos_file_path = sfp("data") / "positions.csv",
-                        energy_file_path = sfp("data") / "energy.csv";
+      energy_file_path = sfp("data") / "energy.csv";
 };
 
 bool parse_uint(std::string_view str, unsigned int& out);

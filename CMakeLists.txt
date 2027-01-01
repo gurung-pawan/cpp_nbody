@@ -13,6 +13,7 @@ add_executable(
   src/main.cpp
   src/physics.cpp
   src/config.cpp
+  src/quadtree.cpp
 )
 
 target_include_directories(
