@@ -1,9 +1,13 @@
 #include <chrono>
 #include <cstddef>
+#include <cstdio>
+#include <cstdlib>
+#include <exception>
 #include <fstream>
 #include <iomanip>
 #include <print>
 #include <ratio>
+#include <vector>
 
 #include "body.hpp"
 #include "config.hpp"
@@ -26,17 +30,19 @@ void create_bodies(Bodies& bodies, const Config& conf) {
   bodies.clear();
   bodies.reserve(conf.N);
 
-  for (std::size_t i = 0; i < conf.N; ++i)
+  for (std::size_t i = 0; i < conf.N; ++i) {
     bodies.emplace_back(math::vec2d{ranpos(conf), ranpos(conf)},
                         math::vec2d{ranvel(conf), ranvel(conf)},
                         math::vec2d{0.0, 0.0}, 1.0);
+  }
 }
 
 // write into `pos_file`: step, id(index), x, y
 void write_pos(std::ofstream& file, const Bodies& bodies, std::size_t step) {
-  for (std::size_t i = 0; i < bodies.size(); ++i)
+  for (std::size_t i = 0; i < bodies.size(); ++i) {
     file << step << ',' << i << ',' << bodies[i].pos.x() << ','
          << bodies[i].pos.y() << '\n';
+  }
 }
 
 // write into `energy_file`: step, energy
@@ -50,8 +56,9 @@ void controller(Bodies& bodies, const Config& conf) {
   nbody::compute_accelerations(bodies, conf.G, conf.eps);
 
   if (conf.write_to_file) {
-    std::ofstream pos_file(conf.pos_file_path),
-        energy_file(conf.energy_file_path);
+    std::ofstream pos_file(conf.pos_file_path);
+    std::ofstream energy_file(conf.energy_file_path);
+
     pos_file << std::setprecision(12) << "step,id,x,y\n";
     energy_file << std::setprecision(12) << "step,energy\n";
 
@@ -67,19 +74,20 @@ void controller(Bodies& bodies, const Config& conf) {
     DEBUG_PRINTLN("Written to file: {} and {}", conf.pos_file_path.string(),
                   conf.energy_file_path.string());
   } else {
-    for (std::size_t i = 0; i < conf.steps; ++i)
+    for (std::size_t i = 0; i < conf.steps; ++i) {
       nbody::step_verlet(bodies, conf.dt, conf.G, conf.eps);
+    }
   }
 }
 
-int main(int argc, char** argv) {
+int run(int argc, char** argv) {
   auto opt_conf = nbody::args_to_config(argc, argv);
-  if (!opt_conf) return 1;
+  if (!opt_conf) return EXIT_FAILURE;
   auto& conf = *opt_conf;
 
   if (conf.N < 2 || conf.steps < 1 || conf.dt <= 0) {
     std::println(stderr, "Requirement: n > 1, steps > 0, dt > 0");
-    return 1;
+    return EXIT_FAILURE;
   }
 
   /// --- Debug Configuration
@@ -111,4 +119,17 @@ int main(int argc, char** argv) {
         "n={},steps={},total_ms={:.4f},ms_per_step={:.6f},final_energy={:.12f}",
         conf.N, conf.steps, total_ms, ms_per_step, final_energy);
   }
+  return EXIT_SUCCESS;
+}
+
+int main(int argc, char** argv) {
+  try {
+    return run(argc, argv);
+  } catch (const std::exception& e) {
+    std::fputs(e.what(), stderr);
+    std::fputs("\n", stderr);
+  } catch (...) {
+    std::fputs("unknown error\n", stderr);
+  }
+  return EXIT_FAILURE;
 }

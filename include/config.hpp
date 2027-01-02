@@ -23,7 +23,7 @@ struct config {
 };
 
 bool parse_uint(std::string_view str, unsigned int& out);
-bool parse_double(std::string_view, double& out);
+bool parse_double(std::string_view str, double& out);
 
 std::optional<config> args_to_config(int argc, char** argv);
 

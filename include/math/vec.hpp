@@ -18,13 +18,13 @@ namespace detail {
 template <typename T, typename U>
 struct result {
   using C = decltype(std::declval<T>() + std::declval<U>());
-  using type = typename std::conditional_t<std::is_floating_point_v<C>,
-                                           std::type_identity<C>,
-                                           std::make_signed<C>>::type;
+  using type =
+      std::conditional_t<std::is_floating_point_v<C>, std::type_identity<C>,
+                         std::make_signed<C>>::type;
 };
 
 template <typename T, typename U>
-using result_t = typename result<T, U>::type;
+using result_t = result<T, U>::type;
 
 }  // namespace detail
 
@@ -34,56 +34,64 @@ class vec {
   static_assert(std::is_signed_v<T>, "vec: vec should be of signed type");
 
  public:
-  static constexpr std::size_t dim() noexcept { return N; }
+  [[nodiscard]] static constexpr std::size_t dim() noexcept { return N; }
 
-  constexpr T& operator[](std::size_t index) noexcept { return data[index]; }
+  [[nodiscard]] constexpr T& operator[](std::size_t index) noexcept {
+    return data[index];
+  }
 
-  constexpr const T& operator[](std::size_t index) const noexcept {
+  [[nodiscard]] constexpr const T& operator[](
+      std::size_t index) const noexcept {
     return data[index];
   }
 
   template <NumericType U>
   constexpr auto& operator+=(const vec<U, N>& other) {
-    for (std::size_t i = 0; i < N; ++i)
+    for (std::size_t i = 0; i < N; ++i) {
       data[i] = static_cast<T>(static_cast<detail::result_t<T, U>>(data[i]) +
                                static_cast<detail::result_t<T, U>>(other[i]));
+    }
     return *this;
   }
 
   template <NumericType U>
   constexpr auto& operator-=(const vec<U, N>& other) {
-    for (std::size_t i = 0; i < N; ++i)
+    for (std::size_t i = 0; i < N; ++i) {
       data[i] = static_cast<T>(static_cast<detail::result_t<T, U>>(data[i]) -
                                static_cast<detail::result_t<T, U>>(other[i]));
+    }
     return *this;
   }
 
   template <NumericType U>
   constexpr auto& operator*=(const U scalar) {
-    for (std::size_t i = 0; i < N; ++i)
+    for (std::size_t i = 0; i < N; ++i) {
       data[i] = static_cast<T>(static_cast<detail::result_t<T, U>>(data[i]) *
                                static_cast<detail::result_t<T, U>>(scalar));
+    }
     return *this;
   }
 
   template <NumericType U>
   constexpr auto& operator*=(const vec<U, N>& other) {
-    for (std::size_t i = 0; i < N; ++i)
+    for (std::size_t i = 0; i < N; ++i) {
       data[i] = static_cast<T>(static_cast<detail::result_t<T, U>>(data[i]) *
                                static_cast<detail::result_t<T, U>>(other[i]));
+    }
     return *this;
   }
 
   template <NumericType U>
   constexpr auto& operator/=(const U scalar) {
-    for (std::size_t i = 0; i < N; ++i)
+    for (std::size_t i = 0; i < N; ++i) {
       data[i] = static_cast<T>(static_cast<detail::result_t<T, U>>(data[i]) /
                                static_cast<detail::result_t<T, U>>(scalar));
+    }
     return *this;
   }
 
   template <NumericType U>
-  constexpr auto operator+(const vec<U, N>& other) const {
+  [[nodiscard]] constexpr auto operator+(const vec<U, N>& other) const {
     using R = detail::result_t<T, U>;
     vec<R, N> result{*this};
     result += other;
@@ -91,21 +99,21 @@ class vec {
   }
 
   template <NumericType U>
-  constexpr auto operator*(const U scalar) const {
+  [[nodiscard]] constexpr auto operator*(const U scalar) const {
     using R = detail::result_t<T, U>;
     vec<R, N> result{*this};
     result *= scalar;
     return result;
   }
 
-  constexpr auto operator-() const {
+  [[nodiscard]] constexpr auto operator-() const {
     vec result{};
     for (std::size_t i = 0; i < N; ++i) result[i] = -data[i];
     return result;
   }
 
   template <NumericType U>
-  constexpr auto operator-(const vec<U, N>& other) const {
+  [[nodiscard]] constexpr auto operator-(const vec<U, N>& other) const {
     using R = detail::result_t<T, U>;
     vec<R, N> result{*this};
     result -= other;
@@ -113,7 +121,7 @@ class vec {
   }
 
   template <NumericType U>
-  constexpr auto operator/(const U scalar) const {
+  [[nodiscard]] constexpr auto operator/(const U scalar) const {
     using R = detail::result_t<T, U>;
     vec<R, N> result{*this};
     result /= scalar;
@@ -121,7 +129,7 @@ class vec {
   }
 
   template <NumericType U>
-  constexpr auto operator*(const vec<U, N>& other) const {
+  [[nodiscard]] constexpr auto operator*(const vec<U, N>& other) const {
     using R = detail::result_t<T, U>;
     vec<R, N> result{*this};
     result *= other;
@@ -129,37 +137,38 @@ class vec {
   }
 
   template <NumericType U>
-  constexpr auto dot(const vec<U, N>& other) const {
+  [[nodiscard]] constexpr auto dot(const vec<U, N>& other) const {
     using R = detail::result_t<T, U>;
     R result{};
 
-    for (std::size_t i = 0; i < N; ++i)
+    for (std::size_t i = 0; i < N; ++i) {
       result += static_cast<R>(data[i]) * static_cast<R>(other[i]);
+    }
 
     return result;
   }
 
-  constexpr auto norm_sq() const { return dot(*this); }
+  [[nodiscard]] constexpr auto norm_sq() const { return dot(*this); }
 
-  auto norm() const { return std::sqrt(norm_sq()); }
+  [[nodiscard]] auto norm() const { return std::sqrt(norm_sq()); }
 
   template <NumericType U>
-  constexpr auto dis_sq(const vec<U, N>& other) const {
+  [[nodiscard]] constexpr auto dis_sq(const vec<U, N>& other) const {
     return (*this - other).norm_sq();
   }
 
   template <NumericType U>
-  auto dis(const vec<U, N>& other) const {
+  [[nodiscard]] auto dis(const vec<U, N>& other) const {
     return std::sqrt(dis_sq(other));
   }
 
-  auto unit() const {
+  [[nodiscard]] auto unit() const {
     auto len = norm();
     return len == 0 ? vec<decltype(len), N>{} : (*this / len);
   }
 
   template <NumericType U>
-  friend constexpr auto operator*(const U scalar, const vec& v) {
+  [[nodiscard]] friend constexpr auto operator*(const U scalar, const vec& v) {
     return v * scalar;
   }
 
@@ -173,7 +182,8 @@ class vec {
     return os;
   }
 
-  friend constexpr bool operator==(const vec&, const vec&) = default;
+  [[nodiscard]] friend constexpr bool operator==(const vec&,
+                                                 const vec&) = default;
 
   constexpr vec() = default;
 
@@ -187,34 +197,34 @@ class vec {
     for (std::size_t i = 0; i < N; ++i) data[i] = static_cast<T>(other[i]);
   }
 
-  constexpr T& x() noexcept
+  [[nodiscard]] constexpr T& x() noexcept
     requires(N >= 1)
   {
     return data[0];
   }
-  constexpr const T& x() const noexcept
+  [[nodiscard]] constexpr const T& x() const noexcept
     requires(N >= 1)
   {
     return data[0];
   }
 
-  constexpr T& y() noexcept
+  [[nodiscard]] constexpr T& y() noexcept
     requires(N >= 2)
   {
     return data[1];
   }
-  constexpr const T& y() const noexcept
+  [[nodiscard]] constexpr const T& y() const noexcept
     requires(N >= 2)
   {
     return data[1];
   }
 
-  constexpr T& z() noexcept
+  [[nodiscard]] constexpr T& z() noexcept
     requires(N >= 3)
   {
     return data[2];
   }
-  constexpr const T& z() const noexcept
+  [[nodiscard]] constexpr const T& z() const noexcept
     requires(N >= 3)
   {
     return data[2];

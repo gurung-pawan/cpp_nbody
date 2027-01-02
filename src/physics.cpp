@@ -4,6 +4,8 @@
 #include <cstddef>
 #include <vector>
 
+#include "body.hpp"
+
 namespace nbody {
 
 void compute_accelerations(std::vector<body>& bodies, const double G,
