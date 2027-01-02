@@ -1,0 +1,7 @@
+CompileFlags:
+  CompilationDatabase: build/debug
+  Add: [-Wall, -Wextra, -Wpedantic, -Wshadow, -Wconversion]
+
+Diagnostics:
+  UnusedIncludes: Strict
+  MissingIncludes: Strict
